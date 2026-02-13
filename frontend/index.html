@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Startup Crowdfunding</title>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --line: rgba(255,255,255,.12);
+      --good: #2ee59d;
+      --warn: #ffd166;
+      --bad:  #ff5c7a;
+      --accent:#7c5cff;
+      --accent2:#32c5ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(800px 500px at 20% 10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 500px at 90% 30%, rgba(50,197,255,.25), transparent 60%),
+        radial-gradient(800px 600px at 30% 90%, rgba(46,229,157,.15), transparent 60%),
+        var(--bg);
+    }
+
+    a{ color: inherit; text-decoration:none; }
+    .wrap{ max-width: 1100px; margin: 28px auto; padding: 0 16px 60px; }
+
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 14px; padding: 16px 18px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand{
+      display:flex; align-items:center; gap: 12px;
+    }
+    .logo{
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display:grid; place-items:center;
+      box-shadow: 0 14px 30px rgba(124,92,255,.25);
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+    .brand h1{
+      font-size: 16px; margin:0;
+      line-height: 1.2;
+    }
+    .brand p{
+      margin: 2px 0 0; font-size: 12px; color: var(--muted);
+    }
+
+    .actions{ display:flex; align-items:center; gap: 10px; flex-wrap: wrap; justify-content:flex-end; }
+
+    .btn{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight: 650;
+      transition: transform .06s ease, background .2s ease, border-color .2s ease;
+      display:inline-flex; align-items:center; gap: 8px;
+      user-select:none;
+    }
+    .btn:hover{ background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 16px 40px rgba(124,92,255,.25);
+    }
+    .btn.primary:hover{ filter: brightness(1.06); }
+    .btn.danger{
+      background: rgba(255,92,122,.12);
+      border-color: rgba(255,92,122,.28);
+    }
+    .btn[disabled]{ opacity:.55; cursor:not-allowed; }
+
+    .pill{
+      display:inline-flex; align-items:center; gap: 8px;
+      padding: 8px 10px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .dot{ width:8px; height:8px; border-radius:999px; background: var(--muted); }
+    .pill.good .dot{ background: var(--good); }
+    .pill.warn .dot{ background: var(--warn); }
+    .pill.bad  .dot{ background: var(--bad); }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+      .actions{ justify-content:flex-start; }
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+    .card h2{
+      margin: 0 0 12px; font-size: 14px; color: rgba(255,255,255,.85);
+      letter-spacing: .2px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .muted{ color: var(--muted); font-size: 12px; }
+
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 540px){
+      .two{ grid-template-columns: 1fr; }
+    }
+
+    label{ display:block; font-size: 12px; color: var(--muted); margin: 6px 0 6px; }
+    input{
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    input:focus{
+      border-color: rgba(124,92,255,.55);
+      background: rgba(0,0,0,.22);
+    }
+    .helper{ margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+    .balances{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width:540px){
+      .balances{ grid-template-columns: 1fr; }
+    }
+    .metric{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,.04);
+    }
+    .metric .k{ font-size: 12px; color: var(--muted); }
+    .metric .v{ font-size: 16px; font-weight: 800; margin-top: 6px; }
+
+    .campaigns-head{
+      display:flex; align-items:center; justify-content:space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .campaigns-head input{
+      max-width: 340px;
+    }
+
+    .list{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .camp{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .camp-top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap: 10px;
+    }
+    .camp-title{
+      font-size: 14px; font-weight: 850; margin:0 0 2px;
+    }
+    .camp-sub{
+      font-size: 12px; color: var(--muted); margin:0;
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      max-width: 620px;
+    }
+
+    .badge{
+      font-size: 12px; font-weight: 750;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      white-space:nowrap;
+    }
+    .badge.good{ border-color: rgba(46,229,157,.35); background: rgba(46,229,157,.12); }
+    .badge.warn{ border-color: rgba(255,209,102,.35); background: rgba(255,209,102,.12); }
+    .badge.bad{  border-color: rgba(255,92,122,.35);  background: rgba(255,92,122,.12); }
+
+    .camp-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 860px){
+      .camp-grid{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px){
+      .camp-grid{ grid-template-columns: 1fr; }
+    }
+    .mini{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 12px;
+      background: rgba(0,0,0,.12);
+    }
+    .mini .k{ font-size: 12px; color: var(--muted); }
+    .mini .v{ font-size: 14px; font-weight: 850; margin-top: 6px; }
+
+    .camp-actions{
+      margin-top: 12px;
+      display:flex; align-items:center; gap: 10px; flex-wrap: wrap;
+    }
+    .amount{
+      max-width: 220px;
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: min(520px, calc(100% - 32px));
+      border: 1px solid var(--line);
+      background: rgba(10,16,28,.86);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 12px 12px 12px 14px;
+      backdrop-filter: blur(10px);
+      display:none;
+    }
+    .toast.show{ display:block; }
+    .toast .row{
+      display:flex; align-items:flex-start; justify-content:space-between; gap: 10px;
+    }
+    .toast .title{ font-weight: 900; font-size: 13px; margin:0; }
+    .toast .msg{ margin: 4px 0 0; color: var(--muted); font-size: 12px; white-space: pre-wrap; }
+    .x{
+      background: transparent; border:0; color: var(--muted);
+      cursor:pointer; font-size: 16px; line-height: 1;
+      padding: 6px 8px; border-radius: 10px;
+    }
+    .x:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+
+    .footer{
+      margin-top: 14px;
+      text-align:center;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">SS</div>
+        <div>
+          <h1>Student Startup Crowdfunding</h1>
+          <p>Local Hardhat testnet • MetaMask • Reward token SST</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <span class="pill" id="netPill"><span class="dot"></span><span id="netText">Not connected</span></span>
+        <button class="btn primary" id="connectBtn">🦊 Connect MetaMask</button>
+        <button class="btn" id="refreshBtn" disabled>↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>
+          <span>Wallet</span>
+          <span class="muted">Local network chainId <span class="mono">31337</span></span>
+        </h2>
+
+        <div class="two">
+          <div class="metric">
+            <div class="k">Address</div>
+            <div class="v mono" id="addr">—</div>
+          </div>
+
+          <div class="metric">
+            <div class="k">Network</div>
+            <div class="v" id="net">—</div>
+          </div>
+        </div>
+
+        <div class="balances">
+          <div class="metric">
+            <div class="k">ETH Balance</div>
+            <div class="v" id="ethBal">—</div>
+          </div>
+          <div class="metric">
+            <div class="k">SST Balance</div>
+            <div class="v" id="sstBal">—</div>
+          </div>
+        </div>
+
+        <div class="helper">
+          Tip: если сеть не <span class="mono">31337</span>, в MetaMask переключись на <b>Hardhat Local</b> (RPC <span class="mono">http://127.0.0.1:8545</span>).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Create Startup Campaign</h2>
+
+        <label for="title">Startup title</label>
+        <input id="title" placeholder="StudyBuddy AI" />
+
+        <div class="two">
+          <div>
+            <label for="goal">Goal (ETH)</label>
+            <input id="goal" placeholder="0.50" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="duration">Duration (minutes)</label>
+            <input id="duration" placeholder="60" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn primary" id="createBtn" disabled>🚀 Create campaign</button>
+          <button class="btn" id="clearBtn">✖ Clear</button>
+        </div>
+
+        <div class="helper">
+          After creation, campaign will appear in the list below. You can contribute test ETH and receive SST proportional to the contribution.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="campaigns-head">
+        <h2 style="margin:0;">Campaigns</h2>
+        <input id="search" placeholder="Search by title…" />
+      </div>
+      <div class="list" id="campaigns"></div>
+      <div class="footer">Made for local Hardhat testnet (educational use only)</div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast">
+    <div class="row">
+      <div>
+        <p class="title" id="toastTitle">Status</p>
+        <p class="msg" id="toastMsg">—</p>
+      </div>
+      <button class="x" id="toastClose">✕</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
